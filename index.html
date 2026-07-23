@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing Comes Alive - Skeletal Rigging Wizard</title>
+    <!-- Google Fonts Segment -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-DH0Mtu5n.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-z0eTg3Rw.css">
+</head>
+<body>
+    <div id="app">
+        <!-- WELCOME SCREEN -->
+        <div id="panel-welcome" class="step-panel active" style="text-align: center; max-width: 900px; margin: 40px auto; padding: 10px;">
+            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 24px; padding: 50px 30px; box-shadow: var(--shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center;">
+                <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at center, rgba(137, 180, 250, 0.08) 0%, transparent 60%); pointer-events: none;"></div>
+                
+                <div class="logo-animation" style="font-size: 5.5rem; margin-bottom: 15px; animation: float 3s ease-in-out infinite;">🎨✨</div>
+                
+                <h1 style="font-size: 3.8rem; font-weight: 800; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; letter-spacing: -1.2px;">Drawing Comes Alive!</h1>
+                
+                <p class="subtitle" style="font-size: 1.25rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; max-width: 650px;">
+                    Learn to draw fun characters on paper, hold them up to your camera, and watch them swim, fly, or launch in realistic environments with automated rigging!
+                </p>
+
+                <div style="margin-bottom: 40px; display: inline-block; padding: 15px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px;">
+                    <img id="welcome-banner-img" src="/samples/sample_fish.png" style="height: 180px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 25px rgba(137, 180, 250, 0.25));" alt="Welcome Illustration">
+                </div>
+
+                <button id="btn-start-app" class="btn btn-action" style="font-size: 1.3rem; padding: 18px 45px; border-radius: 50px; font-weight: 800; box-shadow: 0 8px 25px rgba(137, 180, 250, 0.35); text-transform: uppercase; letter-spacing: 0.5px; border: none; cursor: pointer; transition: transform 0.2s;">
+                    🎨 Let's Draw & Animate! ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Application Dashboard (Hidden initially) -->
+        <header class="app-header" id="app-header" style="display: none;">
+            <div class="logo-area">
+                <span class="magic-sparkle">✨</span>
+                <h1>Drawing Comes Alive</h1>
+            </div>
+            <p class="subtitle">Animate your drawings with a step-by-step skeletal rigging wizard!</p>
+        </header>
+
+        <!-- Wizard Step Indicator (Hidden initially) -->
+        <div class="wizard-indicator" id="app-indicator" style="display: none;">
+            <div class="step-node active" id="node-1">
+                <div class="node-circle">1</div>
+                <span class="node-label">Draw Guide</span>
+            </div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step-node" id="node-2">
+                <div class="node-circle">2</div>
+                <span class="node-label">Capture</span>
+            </div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step-node" id="node-3">
+                <div class="node-circle">3</div>
+                <span class="node-label">Isolate</span>
+            </div>
+            <div class="step-line" id="line-3"></div>
+            <div class="step-node" id="node-4">
+                <div class="node-circle">4</div>
+                <span class="node-label">Animate</span>
+            </div>
+        </div>
+
+        <!-- Wizard Step Panels (Hidden initially) -->
+        <div class="wizard-panels" id="app-panels" style="display: none;">
+            
+            <!-- STEP 1: CHOOSE TEMPLATE & LEARN TO DRAW -->
+            <div id="panel-step-1" class="step-panel active">
+                <div class="panel-layout-grid-double" style="display: grid; grid-template-columns: 310px 1fr; gap: 25px; align-items: stretch;">
+                    
+                    <!-- Left: Select template and view drawing steps -->
+                    <div class="card feed-card" style="display: flex; flex-direction: column; justify-content: space-between; padding: 25px;">
+                        <div>
+                            <div class="card-header" style="margin-bottom: 15px;">
+                                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--accent);">1. CHOOSE A TEMPLATE</h3>
+                            </div>
+                            
+                            <div class="template-selector-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                                <button class="btn btn-template active" data-template="fish" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--accent); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">🐠</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Fish</span>
+                                </button>
+                                <button class="btn btn-template" data-template="plane" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">✈️</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Plane</span>
+                                </button>
+                                <button class="btn btn-template" data-template="rocket" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">🚀</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Rocket</span>
+                                </button>
+                                <button class="btn btn-template" data-template="butterfly" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">🦋</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Butterfly</span>
+                                </button>
+                                <button class="btn btn-template" data-template="house" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">🏡</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">House</span>
+                                </button>
+                                <button class="btn btn-template" data-template="robot" style="display: flex; flex-direction: column; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem; margin-bottom: 5px;">🤖</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Robot</span>
+                                </button>
+                                <button class="btn btn-template" data-template="dinosaur" style="grid-column: span 2; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--bg-panel); border: 2px solid var(--border-color); color: var(--text-primary); cursor: pointer; transition: transform 0.2s;">
+                                    <span style="font-size: 2rem;">🦖</span>
+                                    <span style="font-weight: 700; font-size: 0.9rem;">Dinosaur</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="wizard-actions" style="margin-top: 30px;">
+                            <button id="btn-to-step-2" class="btn btn-action" style="width: 100%; font-size: 1.25rem; padding: 15px 0;">Next: Capture Drawing ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Big Drawing Reference Image & Skeleton Guide -->
+                    <div class="card control-card" style="display: flex; flex-direction: column; padding: 30px; justify-content: space-between;">
+                        <!-- Header with dynamic title -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px;">
+                            <h2 id="tutorial-title" style="font-size: 2rem; font-weight: 800; color: var(--accent-purple); margin: 0;">🎨 How to Draw a Fish</h2>
+                            <span style="background: rgba(137, 180, 250, 0.12); color: var(--accent); font-weight: 700; font-size: 0.85rem; padding: 6px 14px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;">Auto Rig Joint Skeleton</span>
+                        </div>
+
+                        <!-- Content Grid: Steps list vs. Reference Canvas -->
+                        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; flex: 1;">
+                            
+                            <!-- Left: List of steps with huge fonts -->
+                            <div>
+                                <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                    <span>📝</span> Drawing Steps for Kids:
+                                </h3>
+                                <ol id="tutorial-list" style="margin-left: 20px; line-height: 1.6; font-size: 1.15rem; color: var(--text-primary); font-weight: 400; max-height: 320px; overflow-y: auto;">
+                                    <li>Draw ONLY the fish itself on clean white paper. Do NOT draw water, bubbles, or seabed!</li>
+                                    <li>Draw an oval body in the middle.</li>
+                                    <li>Add a triangle tail fin at the back.</li>
+                                    <li>Add small fins at the top and bottom.</li>
+                                    <li>Color it in with bright markers or crayons!</li>
+                                </ol>
+                            </div>
+
+                            <!-- Right: Large Reference Drawing with overlaid animated rig skeleton -->
+                            <div style="display: flex; flex-direction: column; align-items: center;">
+                                <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">✏️ Drawing Reference & Bones</h3>
+                                <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #0c0f1d; border: 2px solid var(--border-color); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; padding: 5px;">
+                                    <canvas id="canvas-reference-guide" width="640" height="480" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 15px; display: block;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- STEP 2: CAPTURE PANEL -->
+            <div id="panel-step-2" class="step-panel">
+                <div class="panel-layout-grid-single">
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h3>2. HOLD DRAWING UP TO CAMERA</h3>
+                        </div>
+                        <div class="canvas-container source-container">
+                            <video id="webcam-video" autoplay playsinline style="display: none;"></video>
+                            <canvas id="canvas-input"></canvas>
+                            <div id="camera-status-overlay" class="camera-badge-overlay">Camera Ready</div>
+                        </div>
+                        
+                        <div class="toolbar-group wizard-toolbar">
+                            <button id="btn-load-file" class="btn btn-secondary">📁 Load File</button>
+                            <button id="btn-start-camera" class="btn btn-secondary btn-active">📷 Use Webcam</button>
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                        </div>
+
+                        <div class="wizard-actions-group" style="display: flex; gap: 15px; margin-top: 20px;">
+                            <button id="btn-back-to-1" class="btn btn-reset">⬅ Back</button>
+                            <button id="btn-to-step-3" class="btn btn-action" style="flex: 1;">Next: Clean & Isolate ➔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: ISOLATE & MASK PANEL -->
+            <div id="panel-step-3" class="step-panel">
+                <div class="panel-layout-grid-double">
+                    <!-- Left: Isolated preview -->
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h3>3. ISOLATED DRAWING</h3>
+                        </div>
+                        <div class="canvas-container checkerboard-bg">
+                            <canvas id="canvas-extracted"></canvas>
+                        </div>
+                        <div class="tuning-instructions">
+                            <p>Adjust the sliders in the sidebar if parts of the drawing are missing or if the background is visible.</p>
+                        </div>
+                        <div class="wizard-actions-group">
+                            <button id="btn-back-to-2" class="btn btn-reset">⬅ Back</button>
+                            <button id="btn-to-step-4" class="btn btn-animate">Next: Bring To Life! ✨</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Tuning Sidebar -->
+                    <div class="card control-card">
+                        <h2>TUNING SIDEBAR</h2>
+                        <p class="section-desc">Remove the white paper background and clean up details.</p>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-thresh">Paper Brightness (V)</label>
+                                <span id="val-thresh" class="slider-value">200</span>
+                            </div>
+                            <input type="range" id="slider-thresh" min="50" max="255" value="200" class="styled-range">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-blur">Edge Smoothing</label>
+                                <span id="val-blur" class="slider-value">5</span>
+                            </div>
+                            <input type="range" id="slider-blur" min="0" max="30" value="5" class="styled-range">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-noise">Clean Noise Filter</label>
+                                <span id="val-noise" class="slider-value">3</span>
+                            </div>
+                            <input type="range" id="slider-noise" min="0" max="10" value="3" class="styled-range">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-feather">Edge Feathering</label>
+                                <span id="val-feather" class="slider-value">2</span>
+                            </div>
+                            <input type="range" id="slider-feather" min="0" max="15" value="2" class="styled-range">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-padding">Crop Padding</label>
+                                <span id="val-padding" class="slider-value">10</span>
+                            </div>
+                            <input type="range" id="slider-padding" min="0" max="50" value="10" class="styled-range">
+                        </div>
+
+                        <div class="checkbox-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="check-largest" checked>
+                                <span class="checkmark"></span>
+                                Isolate Main Object Only
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP JOINTS: SKELETAL RIGGING (OPTIONAL FINE-TUNE PANEL) -->
+            <div id="panel-step-joints" class="step-panel" style="display: none;">
+                <div class="panel-layout-grid-double">
+                    <!-- Left: Interactive joint rigging editor -->
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h3>FINE-TUNE JOINTS ALIGNMENT</h3>
+                        </div>
+                        <div class="canvas-container checkerboard-bg">
+                            <canvas id="canvas-rigging" width="640" height="480"></canvas>
+                        </div>
+                        <div class="tuning-instructions">
+                            <p>Drag the markers if you need to adjust pivot centers. (Skip this if animation looks fine!)</p>
+                        </div>
+                        <div class="wizard-actions-group">
+                            <button id="btn-joints-back" class="btn btn-reset">⬅ Cancel</button>
+                            <button id="btn-joints-done" class="btn btn-animate">Apply changes & Play ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Rigging Sidebar info -->
+                    <div class="card control-card">
+                        <h2>SKELETAL RIGGING</h2>
+                        <p class="section-desc">Map the anatomy of your drawing. This enables customized skeleton-based rotation for arms, legs, and tail elements.</p>
+                        
+                        <div class="joints-legend">
+                            <div class="legend-item"><span class="color-dot head-dot"></span> <strong>Head</strong>: Pivot for head tilting</div>
+                            <div class="legend-item"><span class="color-dot l-shoulder-dot"></span> <strong>Left Shoulder / Wing</strong>: Base of left arm</div>
+                            <div class="legend-item"><span class="color-dot r-shoulder-dot"></span> <strong>Right Shoulder / Wing</strong>: Base of right arm</div>
+                            <div class="legend-item"><span class="color-dot l-hand-dot"></span> <strong>Left Hand / Fin</strong>: Tip of left limb</div>
+                            <div class="legend-item"><span class="color-dot r-hand-dot"></span> <strong>Right Hand / Fin</strong>: Tip of right limb</div>
+                            <div class="legend-item"><span class="color-dot feet-dot"></span> <strong>Feet / Tail</strong>: Pivot for lower stride</div>
+                        </div>
+
+                        <div class="rigging-tip">
+                            <p>💡 <em>Tip:</em> For non-humanoids like a fish, place shoulders and hands along the fins, and feet at the base of the tail!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: ANIMATION PANEL -->
+            <div id="panel-step-4" class="step-panel">
+                <div class="panel-layout-grid-double">
+                    <!-- Left: Animation scene canvas -->
+                    <div class="card feed-card">
+                        <div class="card-header">
+                            <h3>4. SKELETAL ANIMATION PREVIEW</h3>
+                        </div>
+                        <div class="canvas-container scene-container">
+                            <canvas id="canvas-animation" width="800" height="600"></canvas>
+                        </div>
+                        <div class="tuning-instructions">
+                            <p id="interactive-hint">Use Keyboard Arrow keys / WASD to move the drawing!</p>
+                        </div>
+                        <div class="wizard-actions-group">
+                            <button id="btn-back-to-3" class="btn btn-reset">⬅ Back to Clean</button>
+                            <button id="btn-restart-wizard" class="btn btn-secondary">🔄 Start Over</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Scene controls -->
+                    <div class="card control-card">
+                        <h2>SCENE PANEL</h2>
+                        <p class="section-desc">Change the active background and customize physical parameters.</p>
+
+                        <div class="form-group" style="display: none;">
+                            <label for="select-scene">Select Scene Theme:</label>
+                            <select id="select-scene">
+                                <option value="Fish">🐠 Underwater Swim</option>
+                                <option value="Plane">✈️ Sky Flying</option>
+                                <option value="Rocket">🚀 Outer Space Launch</option>
+                                <option value="Butterfly">🦋 Flower Garden Wander</option>
+                                <option value="House">🏡 Countryside Scenery</option>
+                                <option value="Robot">🤖 Cyber City Patrol</option>
+                                <option value="Dinosaur">🦖 Prehistoric Meadow Walk</option>
+                            </select>
+                        </div>
+
+                        <button id="btn-open-joints-tuning" class="btn btn-secondary" style="width: 100%; border: 1px dashed var(--accent); margin-bottom: 15px; color: var(--accent);">⚙️ Fine-Tune Rig Joints</button>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-anim-scale">Drawing Scale</label>
+                                <span id="val-anim-scale" class="slider-value">0.4</span>
+                            </div>
+                            <input type="range" id="slider-anim-scale" min="0.4" max="2.0" step="0.1" value="0.4" class="styled-range">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="slider-anim-speed">Animation Speed</label>
+                                <span id="val-anim-speed" class="slider-value">1.0</span>
+                            </div>
+                            <input type="range" id="slider-anim-speed" min="0.2" max="2.0" step="0.1" value="1.0" class="styled-range">
+                        </div>
+
+                        <hr class="card-divider">
+
+                        <div class="modal-actions-list">
+                            <button id="btn-export-webm" class="btn btn-action">📹 Record & Download Video</button>
+                            <button id="btn-save-png" class="btn btn-secondary">📥 Download Extracted Sprite (PNG)</button>
+                        </div>
+
+                        <hr class="card-divider" style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+
+                        <div class="meta-ai-panel" style="background: rgba(30, 30, 46, 0.4); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; margin-top: 15px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: #cba6f7; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">🔥 Meta AI Animated Drawings</h3>
+                            <p class="section-desc" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">Animate your drawing with the official Meta AI physics engine using 3D motion capture files!</p>
+                            
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="select-meta-motion" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 6px;">Select Motion:</label>
+                                <select id="select-meta-motion" style="width: 100%; padding: 10px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem;">
+                                    <option value="dab">💃 Dab Dance</option>
+                                    <option value="dance">🕺 Funky Dance</option>
+                                    <option value="jumping">🦘 Stunt Jump</option>
+                                    <option value="jumping_jacks">💪 Jumping Jacks</option>
+                                    <option value="wave">👋 Wave Hello</option>
+                                    <option value="zombie">🧟 Zombie Walk</option>
+                                </select>
+                            </div>
+
+                            <button id="btn-generate-meta" class="btn btn-action" style="width: 100%; background: linear-gradient(135deg, #cba6f7 0%, #89b4fa 100%); color: #11111b; font-weight: 700; border: none; padding: 12px; border-radius: 8px; cursor: pointer; transition: transform 0.2s;">✨ Run Meta AI Animation</button>
+                            
+                            <div id="meta-ai-status" class="meta-status-message" style="display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px dashed rgba(137, 180, 250, 0.4); font-size: 0.85rem; text-align: center;">
+                                <div class="spinner" style="display: inline-block; width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,0.2); border-radius: 50%; border-top-color: #cba6f7; animation: spin 1s linear infinite; vertical-align: middle; margin-right: 8px;"></div>
+                                <span id="meta-status-text" style="color: #cdd6f4; vertical-align: middle;">Connecting to Python server...</span>
+                            </div>
+                        </div>
+
+                        <!-- Open Generative AI (I2V) Animation Panel -->
+                        <div class="open-gen-ai-panel" style="background: rgba(30, 30, 46, 0.4); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; margin-top: 15px;">
+                            <h3 style="font-size: 1.1rem; font-weight: 700; color: #89b4fa; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">🎬 Open Generative AI Animation (I2V)</h3>
+                            <p class="section-desc" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">Animate your isolated drawing using advanced AI Image-to-Video models (Seedance 2.0, Kling, Wan, and more) powered by Muapi.</p>
+                            
+                            <!-- API Key field -->
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="open-gen-api-key" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 6px;">Muapi API Key:</label>
+                                <input type="password" id="open-gen-api-key" placeholder="Paste your Muapi.ai key here..." style="width: 100%; padding: 10px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem;">
+                                <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.75rem;">
+                                    <span style="color: var(--text-muted);">Stored locally. No GPU needed.</span>
+                                    <a href="https://muapi.ai" target="_blank" style="color: var(--accent); text-decoration: none;">Get Key ➔</a>
+                                </div>
+                            </div>
+
+                            <!-- Optional: API Base URL for self-hosted/proxy developers -->
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="open-gen-api-base" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 6px;">API Server (Optional):</label>
+                                <input type="text" id="open-gen-api-base" value="https://api.muapi.ai" placeholder="https://api.muapi.ai" style="width: 100%; padding: 10px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem;">
+                            </div>
+
+                            <!-- Model Selector -->
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="open-gen-model" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 6px;">Select I2V Model:</label>
+                                <select id="open-gen-model" style="width: 100%; padding: 10px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem;">
+                                    <option value="seedance-v2.0-i2v">🎨 Seedance 2.0 I2V (ByteDance)</option>
+                                    <option value="kling-v2.5-turbo-std-i2v">⚡ Kling v2.5 Turbo Std I2V</option>
+                                    <option value="wan2.1-image-to-video">🌊 Wan 2.1 Image to Video</option>
+                                    <option value="grok-imagine-image-to-video">🧠 Grok Imagine Image to Video</option>
+                                    <option value="minimax-hailuo-2.3-fast">🏎️ Minimax Hailuo 2.3 Fast</option>
+                                    <option value="veo3-fast-image-to-video">📹 Google Veo 3 Fast I2V</option>
+                                    <option value="ltx-2-fast-image-to-video">🚀 LTX 2 Fast I2V</option>
+                                </select>
+                            </div>
+
+                            <!-- Motion Prompt -->
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label for="open-gen-prompt" style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 6px;">Motion Prompt (Optional):</label>
+                                <textarea id="open-gen-prompt" rows="2" placeholder="Describe the animation, e.g. 'swimming through a beautiful underwater coral reef'..." style="width: 100%; padding: 10px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.9rem; resize: vertical;"></textarea>
+                            </div>
+
+                            <!-- Advanced parameters (aspect ratio, duration) in a grid -->
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                                <div class="form-group">
+                                    <label for="open-gen-ar" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Aspect Ratio:</label>
+                                    <select id="open-gen-ar" style="width: 100%; padding: 8px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem;">
+                                        <option value="16:9">16:9 (Wide)</option>
+                                        <option value="9:16">9:16 (Tall)</option>
+                                        <option value="1:1">1:1 (Square)</option>
+                                        <option value="4:3">4:3 (Classic)</option>
+                                        <option value="3:4">3:4 (Portrait)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="open-gen-duration" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); display: block; margin-bottom: 4px;">Duration:</label>
+                                    <select id="open-gen-duration" style="width: 100%; padding: 8px; background: var(--bg-trough); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 0.85rem;">
+                                        <option value="5">5 Seconds</option>
+                                        <option value="10">10 Seconds</option>
+                                        <option value="15">15 Seconds</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button id="btn-generate-open-gen" class="btn btn-action" style="width: 100%; background: linear-gradient(135deg, #89b4fa 0%, #a6e3a1 100%); color: #11111b; font-weight: 700; border: none; padding: 12px; border-radius: 8px; cursor: pointer; transition: transform 0.2s;">✨ Generate I2V Animation</button>
+                            
+                            <div id="open-gen-status" class="meta-status-message" style="display: none; margin-top: 12px; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px dashed rgba(137, 180, 250, 0.4); font-size: 0.85rem; text-align: center;">
+                                <div class="spinner" style="display: inline-block; width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,0.2); border-radius: 50%; border-top-color: #89b4fa; animation: spin 1s linear infinite; vertical-align: middle; margin-right: 8px;"></div>
+                                <span id="open-gen-status-text" style="color: #cdd6f4; vertical-align: middle;">Initializing...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
